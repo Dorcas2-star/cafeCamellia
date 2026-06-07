@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
@@ -15,11 +16,18 @@ class AuthController extends Controller
         "email"=>['string','min:5','required','unique:users,email'],
         "password"=>['string','min:8','required','confirmed'],
      ]);
-    $newuser= User::create([
-        'username'=>$data['username'],
-        'email'=>$data['email'],
-        'password'=>bcrypt($data['password'])
-     ]);
+
+     try {
+        $newuser= User::create([
+            'username'=>$data['username'],
+            'email'=>$data['email'],
+            'password'=>bcrypt($data['password'])
+        ]);
+     } catch (\Exception $e) {
+        Log::error('Failed to register user: ' . $e->getMessage());
+        return redirect()->back()->withErrors(['error' => 'Registration failed. Please try again.'])->withInput();
+     }
+
      Auth::login($newuser);
      return redirect()->route('dashboard');
     }
