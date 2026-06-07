@@ -14,17 +14,19 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->name('dashboard')->middleware('auth');
 Route::post('register',[AuthController::class,'register'])->name('registeruser');
-Route::post('login',[AuthController::class,'login'])->name('loginuser');
-Route::get('logout',[AuthController::class,'logout'])->name('logout');
+Route::post('login',[AuthController::class,'login'])->name('loginuser')->middleware('throttle:5,1');
+Route::post('logout',[AuthController::class,'logout'])->name('logout')->middleware('auth');
 
-Route::get('posts',[PostsController::class,'index'])->name('posts');
-Route::post('newpost',[PostsController::class,'create'])->name('newpost');
-Route::delete('deletepost',[PostsController::class,'delete'])->name('deletepost');
-Route::put('updatepost',[PostsController::class,'update'])->name('updatepost');
+Route::middleware('auth')->group(function () {
+    Route::get('posts',[PostsController::class,'index'])->name('posts');
+    Route::post('newpost',[PostsController::class,'create'])->name('newpost');
+    Route::delete('deletepost',[PostsController::class,'delete'])->name('deletepost');
+    Route::put('updatepost',[PostsController::class,'update'])->name('updatepost');
 
-Route::get('candidates',[CandidatesResultController::class,'index'])->name('candidates');
-Route::post('newcandidates',[CandidatesResultController::class,'create'])->name('newcandidateadded');
-Route::put('updatecandidate',[CandidatesResultController::class,'update'])->name('updatecandidate');
-Route::delete('deletecandidate',[CandidatesResultController::class,'delete'])->name('deletecandidate');
+    Route::get('candidates',[CandidatesResultController::class,'index'])->name('candidates');
+    Route::post('newcandidates',[CandidatesResultController::class,'create'])->name('newcandidateadded');
+    Route::put('updatecandidate',[CandidatesResultController::class,'update'])->name('updatecandidate');
+    Route::delete('deletecandidate',[CandidatesResultController::class,'delete'])->name('deletecandidate');
 
-Route::get('/report',[ReportController::class,'index'])->name('report');
+    Route::get('/report',[ReportController::class,'index'])->name('report');
+});

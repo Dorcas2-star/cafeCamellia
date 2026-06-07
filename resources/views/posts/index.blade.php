@@ -32,7 +32,7 @@
                 <a href="/candidates" class="hover:text-amber-600">Candidates</a>
                 <a href="/posts" class="hover:text-amber-600">Post</a>
                 <a href="/report" class="hover:text-amber-600">Report</a>
-                <a href="{{route('logout')}}" class="bg-amber-500 px-2 rounded-lg hover:bg-amber-600">Logout</a>
+                <form method="POST" action="{{route('logout')}}" class="inline">@csrf<button type="submit" class="bg-amber-500 px-2 rounded-lg hover:bg-amber-600">Logout</button></form>
             </div>
             <button class="md:hidden focus:outline-none">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -76,7 +76,7 @@
                             <td class="border border-gray-300 px-4 py-2">{{ $post->postName }}</td>
                             <td class="border border-gray-300 px-4 py-2">{{ $post->created_at->format('y/m/d') }}</td>
                             <td class="border border-gray-300 px-4 py-2">
-                                <button onclick="openEditModal('{{ $post->postId }}', '{{ $post->postName }}')" 
+                                <button onclick="openEditModal({{ $post->postId }}, @json($post->postName))" 
                                     class="text-blue-500 hover:text-blue-700">
                                     Update
                                 </button>

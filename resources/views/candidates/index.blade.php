@@ -32,7 +32,7 @@
         <a href="/posts" class="hover:text-amber-600">Post</a>
         <a href="/candidates" class="hover:text-amber-600">Candidates</a>
         <a href="/report" class="hover:text-amber-600">Report</a>
-        <a href="{{ route('logout') }}" class="bg-amber-500 px-2 rounded-lg hover:bg-amber-600">Logout</a>
+        <form method="POST" action="{{ route('logout') }}" class="inline">@csrf<button type="submit" class="bg-amber-500 px-2 rounded-lg hover:bg-amber-600">Logout</button></form>
       </div>
     </div>
   </nav>
@@ -266,16 +266,16 @@
                             <td class="py-2 px-4 border-b">{{ $candidate->Marks }}</td>
                             <td class="py-2 px-4 border-b space-x-2">
                                 <button onclick="openEditCandidateModal(
-                                  '{{ $candidate->id }}',
-                                  '{{ $candidate->CandidateNationalId }}',
-                                  '{{ $candidate->FirstName }}',
-                                  '{{ $candidate->LastName }}',
-                                  '{{ $candidate->Gender }}',
-                                  '{{ $candidate->DateOfBirth }}',
-                                  '{{ $candidate->postId }}',
-                                  '{{ $candidate->ExamDate }}',
-                                  '{{ $candidate->PhoneNumber }}',
-                                  '{{ $candidate->Marks }}'
+                                  {{ $candidate->id }},
+                                  @json($candidate->CandidateNationalId),
+                                  @json($candidate->FirstName),
+                                  @json($candidate->LastName),
+                                  @json($candidate->Gender),
+                                  @json($candidate->DateOfBirth),
+                                  {{ $candidate->postId }},
+                                  @json($candidate->ExamDate),
+                                  @json($candidate->PhoneNumber),
+                                  {{ $candidate->Marks }}
                                 )" class="text-blue-600 hover:underline">Edit</button>
                                 <form action="{{ route('deletecandidate') }}" method="POST" class="inline">
                                     @csrf
