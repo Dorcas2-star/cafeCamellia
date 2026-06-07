@@ -1,49 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.app')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cafe Camellia - Candidate Management</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        amber: {
-                            600: '#d97706',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    @vite(['resources/js/app.js', 'resources/css/app.css'])
-</head>
+@section('title', 'Posts Management')
 
-<body class="bg-white text-black font-sans">
-    <!-- Navigation -->
-    <nav class="bg-black text-white p-4 shadow-md">
-        <div class="container mx-auto flex justify-between items-center">
-            <div class="text-amber-600 font-bold text-2xl">Cafe Camellia</div>
-            <div class="hidden md:flex space-x-6">
-                <a href="/dashboard" class="hover:text-amber-600">Home</a>
-                <a href="/candidates" class="hover:text-amber-600">Candidates</a>
-                <a href="/posts" class="hover:text-amber-600">Post</a>
-                <a href="/report" class="hover:text-amber-600">Report</a>
-                <a href="{{route('logout')}}" class="bg-amber-500 px-2 rounded-lg hover:bg-amber-600">Logout</a>
-            </div>
-            <button class="md:hidden focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
-                    </path>
-                </svg>
-            </button>
-        </div>
-    </nav>
-
+@section('content')
     <!-- Hero Section -->
     <header class="bg-gray-100 py-16">
         <div class="container mx-auto px-4 text-center">
@@ -51,7 +10,7 @@
             <p class="text-lg md:text-xl max-w-2xl mx-auto mb-8">Efficiently manage post available for Cafe Camellia</p>
             <div class="space-x-4">
                 <!-- Add NewPost Button -->
-                <button onclick="openAddModal()"
+                <button onclick="openModal('addPostModal')"
                     class="bg-amber-600 text-white px-6 py-3 rounded-md font-medium hover:bg-amber-700 transition">
                     Add New Post
                 </button>
@@ -76,7 +35,7 @@
                             <td class="border border-gray-300 px-4 py-2">{{ $post->postName }}</td>
                             <td class="border border-gray-300 px-4 py-2">{{ $post->created_at->format('y/m/d') }}</td>
                             <td class="border border-gray-300 px-4 py-2">
-                                <button onclick="openEditModal('{{ $post->postId }}', '{{ $post->postName }}')" 
+                                <button onclick="openEditPostModal('{{ $post->postId }}', '{{ $post->postName }}')" 
                                     class="text-blue-500 hover:text-blue-700">
                                     Update
                                 </button>
@@ -108,7 +67,7 @@
         <div class="bg-white rounded-lg p-6 w-full max-w-md">
             <div class="flex justify-between items-center mb-4">
                 <h2 class="text-xl font-semibold text-amber-600">Add New Post</h2>
-                <button onclick="closeAddModal()"
+                <button onclick="closeModal('addPostModal')"
                     class="text-black hover:text-red-600 text-xl font-bold">&times;</button>
             </div>
             <form action="{{route('newpost')}}" method="POST">
@@ -124,7 +83,7 @@
                 <div class="flex justify-end">
                     <button type="submit"
                         class="bg-amber-600 text-white px-4 py-2 rounded hover:bg-amber-700">Save</button>
-                    <button type="button" onclick="closeAddModal()"
+                    <button type="button" onclick="closeModal('addPostModal')"
                         class="ml-2 px-4 py-2 border rounded text-gray-700 hover:bg-gray-200">Cancel</button>
                 </div>
             </form>
@@ -136,7 +95,7 @@
         <div class="bg-white rounded-lg p-6 w-full max-w-md">
             <div class="flex justify-between items-center mb-4">
                 <h2 class="text-xl font-semibold text-amber-600">Edit Post</h2>
-                <button onclick="closeEditModal()"
+                <button onclick="closeModal('editPostModal')"
                     class="text-black hover:text-red-600 text-xl font-bold">&times;</button>
             </div>
             <form id="editPostForm" action="{{ route('updatepost') }}" method="POST">
@@ -151,48 +110,24 @@
                 <div class="flex justify-end">
                     <button type="submit"
                         class="bg-amber-600 text-white px-4 py-2 rounded hover:bg-amber-700">Update</button>
-                    <button type="button" onclick="closeEditModal()"
+                    <button type="button" onclick="closeModal('editPostModal')"
                         class="ml-2 px-4 py-2 border rounded text-gray-700 hover:bg-gray-200">Cancel</button>
                 </div>
             </form>
         </div>
     </div>
+@endsection
 
+@push('scripts')
+    @include('partials.modal-utils')
     <script>
-        // Add Post Modal Functions
-        function openAddModal() {
-            document.getElementById('addPostModal').classList.remove('hidden');
-            document.getElementById('addPostModal').classList.add('flex');
-        }
-
-        function closeAddModal() {
-            document.getElementById('addPostModal').classList.remove('flex');
-            document.getElementById('addPostModal').classList.add('hidden');
-        }
-
-        // Edit Post Modal Functions
-        function openEditModal(postId, postName) {
+        function openEditPostModal(postId, postName) {
             document.getElementById('editPostId').value = postId;
             document.getElementById('editPostName').value = postName;
-            document.getElementById('editPostModal').classList.remove('hidden');
-            document.getElementById('editPostModal').classList.add('flex');
+            openModal('editPostModal');
         }
 
-        function closeEditModal() {
-            document.getElementById('editPostModal').classList.remove('flex');
-            document.getElementById('editPostModal').classList.add('hidden');
-        }
-
-        // Close modals when clicking outside
-        document.addEventListener('click', function(e) {
-            if (e.target === document.getElementById('addPostModal')) {
-                closeAddModal();
-            }
-            if (e.target === document.getElementById('editPostModal')) {
-                closeEditModal();
-            }
-        });
+        setupModalBackdropClose('addPostModal');
+        setupModalBackdropClose('editPostModal');
     </script>
-
-</body>
-</html>
+@endpush
