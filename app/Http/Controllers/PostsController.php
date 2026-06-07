@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Posts;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class PostsController extends Controller
 {
@@ -48,14 +49,28 @@ class PostsController extends Controller
      */
     public function update(Request $request)
     {
-        //
+        $request->validate([
+            'postId' => ['required', 'integer'],
+        ]);
+
         $validateddata = $request->validate([
-        'postName' => ['required', 'string','unique:posts,postName'],
-    ]);
-        $data = $request->postId;
-        $query = Posts::find($data);
-        $query->update($validateddata);
-        return redirect()->back();
+            'postName' => ['required', 'string', 'unique:posts,postName,' . $request->postId . ',postId'],
+        ]);
+
+        $post = Posts::find($request->postId);
+
+        if (!$post) {
+            return redirect()->back()->withErrors(['postId' => 'Post not found.']);
+        }
+
+        try {
+            $post->update($validateddata);
+        } catch (\Exception $e) {
+            Log::error('Failed to update post: ' . $e->getMessage());
+            return redirect()->back()->withErrors(['error' => 'Failed to update post. Please try again.']);
+        }
+
+        return redirect()->back()->with('success', 'Post was updated successfully.');
     }
 
     /**
@@ -63,10 +78,23 @@ class PostsController extends Controller
      */
     public function delete(Request $request)
     {
-        //
-        $data = $request->postId;
-        $query = Posts::find($data);
-        $query->delete();
-        return redirect()->back();
+        $request->validate([
+            'postId' => ['required', 'integer'],
+        ]);
+
+        $post = Posts::find($request->postId);
+
+        if (!$post) {
+            return redirect()->back()->withErrors(['postId' => 'Post not found.']);
+        }
+
+        try {
+            $post->delete();
+        } catch (\Exception $e) {
+            Log::error('Failed to delete post: ' . $e->getMessage());
+            return redirect()->back()->withErrors(['error' => 'Failed to delete post. It may have associated candidates.']);
+        }
+
+        return redirect()->back()->with('success', 'Post was deleted successfully.');
     }
 }
