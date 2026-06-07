@@ -1,46 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cafe Camellia - Candidate Management</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        amber: {
-                            600: '#d97706',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-@vite(['resources/js/app.js','resources/css/app.css'])
-</head>
-<body class="bg-white text-black font-sans">
-    <!-- Navigation -->
-    <nav class="bg-black text-white p-4 shadow-md">
-        <div class="container mx-auto flex justify-between items-center">
-            <div class="text-amber-600 font-bold text-2xl">Cafe Camellia</div>
-            <div class="hidden md:flex space-x-6">
-                <a href="/dashboard" class="hover:text-amber-600">Home</a>
-                <a href="/posts" class="hover:text-amber-600">Post</a>
-                <a href="/candidates" class="hover:text-amber-600">Candidates</a>
-                <a href="/report" class="hover:text-amber-600">Report</a>
-                <a href="{{route('logout')}}" class="bg-amber-500 px-2 rounded-lg hover:bg-amber-600">Logout</a>
-               
-            </div>
-            <button class="md:hidden focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
-        </div>
-    </nav>
+@extends('layouts.app')
 
+@section('title', 'Dashboard')
+
+@section('content')
     <!-- Hero Section -->
     <header class="bg-gray-100 py-16">
         <div class="container mx-auto px-4 text-center">
@@ -62,7 +24,6 @@
                 <p class="mb-6 text-lg">They also have a wing of Camellia Catering Services. They recruit employees by using interview exam and take best candidate/s. They use file system (papers) to process and keep candidates' results, for that they have a problem of non-efficient security, accessibility and integrity of information storage and processing, not only that but also lack of efficient and easy way of reporting interview results.</p>
             </div>
         </section>
-
 
         <section class="grid md:grid-cols-3 gap-8 mb-16">
             <div class="bg-gray-100 p-6 rounded-lg shadow-sm">
@@ -94,7 +55,9 @@
             </div>
         </section>
     </main>
+@endsection
 
+@section('footer')
     <!-- Footer -->
     <footer class="bg-black text-white py-8">
         <div class="container mx-auto px-4">
@@ -114,5 +77,4 @@
             </div>
         </div>
     </footer>
-</body>
-</html>
+@endsection

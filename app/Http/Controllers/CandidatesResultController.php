@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CandidateRequest;
 use App\Models\CandidatesResult;
 use App\Models\Posts;
 use Illuminate\Http\Request;
@@ -13,31 +14,18 @@ class CandidatesResultController extends Controller
      */
     public function index()
     {
-        //
-        $posts =Posts::all();
+        $posts = Posts::all();
         $candidates = CandidatesResult::with('post')->get();
-        return view("candidates.index",compact(['candidates','posts']));
+        return view("candidates.index", compact(['candidates', 'posts']));
     }
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create(Request $request)
+    public function create(CandidateRequest $request)
     {
-        //
-      $data = $request->validate([
-        "CandidateNationalId"=>["required"],
-        "FirstName"=>["required"],
-        "LastName" =>["required"],
-        "DateOfBirth" =>["required"],
-        "PhoneNumber" =>["required","max:13"],
-        "ExamDate" => ["required"],
-        "Marks" =>["required"],
-        "Gender" =>["required"],
-        "postId" =>["required"]
-      ]);
-      CandidatesResult::create($data);
-      return redirect()->route("candidates");
+        CandidatesResult::create($request->validated());
+        return redirect()->route("candidates");
     }
 
     /**
@@ -57,30 +45,14 @@ class CandidatesResultController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     */
- 
-    /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request)
+    public function update(CandidateRequest $request)
     {
-        //
-        $data = $request->validate([
-        "CandidateNationalId"=>["required"],
-        "FirstName"=>["required"],
-        "LastName" =>["required"],
-        "DateOfBirth" =>["required"],
-        "PhoneNumber" =>["required","max:13"],
-        "ExamDate" => ["required"],
-        "Marks" =>["required"],
-        "Gender" =>["required"],
-        "postId" =>["required"]
-      ]);
-      $id = $request->id;
-      $query = CandidatesResult::find($id);
-      $query->update($data);
-     return redirect()->route("candidates");
+        $id = $request->id;
+        $query = CandidatesResult::find($id);
+        $query->update($request->validated());
+        return redirect()->route("candidates");
     }
 
     /**

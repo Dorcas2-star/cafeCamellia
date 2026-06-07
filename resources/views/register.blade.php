@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Register | Coffee Camellia</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+@extends('layouts.guest')
+
+@section('title', 'Register | Coffee Camellia')
+
+@section('content')
     <form class="bg-white p-8 rounded-lg shadow-md w-full max-w-md" method="post" action="{{route('registeruser')}}">
         @csrf
         <h1 class="text-2xl font-bold text-gray-800 mb-6 text-center">Create an Account</h1>
@@ -85,5 +80,4 @@
             <a href="/" class="text-amber-600 hover:underline font-medium">Login</a>
         </p>
     </form>
-</body>
-</html>
+@endsection
