@@ -48,13 +48,16 @@ class PostsController extends Controller
      */
     public function update(Request $request)
     {
-        //
+        $request->validate([
+            'postId' => ['required', 'integer', 'exists:posts,postId'],
+        ]);
+
         $validateddata = $request->validate([
-        'postName' => ['required', 'string','unique:posts,postName'],
-    ]);
-        $data = $request->postId;
-        $query = Posts::find($data);
-        $query->update($validateddata);
+            'postName' => ['required', 'string', 'unique:posts,postName'],
+        ]);
+
+        $post = Posts::findOrFail($request->postId);
+        $post->update($validateddata);
         return redirect()->back();
     }
 
@@ -63,10 +66,12 @@ class PostsController extends Controller
      */
     public function delete(Request $request)
     {
-        //
-        $data = $request->postId;
-        $query = Posts::find($data);
-        $query->delete();
+        $request->validate([
+            'postId' => ['required', 'integer', 'exists:posts,postId'],
+        ]);
+
+        $post = Posts::findOrFail($request->postId);
+        $post->delete();
         return redirect()->back();
     }
 }

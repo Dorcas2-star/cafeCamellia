@@ -24,20 +24,19 @@ class CandidatesResultController extends Controller
      */
     public function create(Request $request)
     {
-        //
-      $data = $request->validate([
-        "CandidateNationalId"=>["required"],
-        "FirstName"=>["required"],
-        "LastName" =>["required"],
-        "DateOfBirth" =>["required"],
-        "PhoneNumber" =>["required","max:13"],
-        "ExamDate" => ["required"],
-        "Marks" =>["required"],
-        "Gender" =>["required"],
-        "postId" =>["required"]
-      ]);
-      CandidatesResult::create($data);
-      return redirect()->route("candidates");
+        $data = $request->validate([
+            "CandidateNationalId" => ["required", "integer"],
+            "FirstName" => ["required", "string", "max:255"],
+            "LastName" => ["required", "string", "max:255"],
+            "DateOfBirth" => ["required", "date"],
+            "PhoneNumber" => ["required", "string", "max:13"],
+            "ExamDate" => ["required", "date"],
+            "Marks" => ["required", "integer", "min:0", "max:100"],
+            "Gender" => ["required", "string", "in:Male,Female"],
+            "postId" => ["required", "integer", "exists:posts,postId"],
+        ]);
+        CandidatesResult::create($data);
+        return redirect()->route("candidates");
     }
 
     /**
@@ -65,29 +64,38 @@ class CandidatesResultController extends Controller
      */
     public function update(Request $request)
     {
-        //
+        $request->validate([
+            "id" => ["required", "integer", "exists:candidates_results,id"],
+        ]);
+
         $data = $request->validate([
-        "CandidateNationalId"=>["required"],
-        "FirstName"=>["required"],
-        "LastName" =>["required"],
-        "DateOfBirth" =>["required"],
-        "PhoneNumber" =>["required","max:13"],
-        "ExamDate" => ["required"],
-        "Marks" =>["required"],
-        "Gender" =>["required"],
-        "postId" =>["required"]
-      ]);
-      $id = $request->id;
-      $query = CandidatesResult::find($id);
-      $query->update($data);
-     return redirect()->route("candidates");
+            "CandidateNationalId" => ["required", "integer"],
+            "FirstName" => ["required", "string", "max:255"],
+            "LastName" => ["required", "string", "max:255"],
+            "DateOfBirth" => ["required", "date"],
+            "PhoneNumber" => ["required", "string", "max:13"],
+            "ExamDate" => ["required", "date"],
+            "Marks" => ["required", "integer", "min:0", "max:100"],
+            "Gender" => ["required", "string", "in:Male,Female"],
+            "postId" => ["required", "integer", "exists:posts,postId"],
+        ]);
+
+        $candidate = CandidatesResult::findOrFail($request->id);
+        $candidate->update($data);
+        return redirect()->route("candidates");
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(CandidatesResult $candidatesResult)
+    public function delete(Request $request)
     {
-        //
+        $request->validate([
+            "candidateId" => ["required", "integer", "exists:candidates_results,id"],
+        ]);
+
+        $candidate = CandidatesResult::findOrFail($request->candidateId);
+        $candidate->delete();
+        return redirect()->route("candidates");
     }
 }

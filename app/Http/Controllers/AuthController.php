@@ -18,7 +18,7 @@ class AuthController extends Controller
     $newuser= User::create([
         'username'=>$data['username'],
         'email'=>$data['email'],
-        'password'=>bcrypt($data['password'])
+        'password'=>$data['password']
      ]);
      Auth::login($newuser);
      return redirect()->route('dashboard');
